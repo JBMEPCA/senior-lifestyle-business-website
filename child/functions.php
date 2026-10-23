@@ -80,10 +80,11 @@ add_filter( 'cogent_brand', function ( $brand ) {
 	$brand['mailchimp_audience'] = 'Senior Living Business';
 
 	/*
-	 * linkedin_url is deliberately NOT set. No company page exists yet, and the
-	 * sidebar card renders nothing until the real URL is pasted here. Never
-	 * guess it.
+	 * LinkedIn company page, by its numeric id: JB supplied it from the page's
+	 * admin view on 23 Oct 2026. LinkedIn redirects /company/<id> to the page's
+	 * current vanity name, so this survives a rename. Never guess a handle.
 	 */
+	$brand['linkedin_url'] = 'https://www.linkedin.com/company/146634233';
 
 	$brand['sponsor_promise'] = 'Category sponsorships, newsletter slots and display packages. Talk to us about reaching the developers, operators and investors behind retirement communities.';
 
