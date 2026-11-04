@@ -4,7 +4,7 @@ Theme URI: https://seniorlifestylebusiness.com
 Template: cogent-base
 Author: Cogent Multimedia
 Description: The business of retirement communities, for the people who develop, fund and run them. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
-Version: 1.5.1
+Version: 1.6.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -231,4 +231,56 @@ li.wp-block-post:hover .wp-block-post-featured-image {
 .ticker__label {
 	color: var(--wp--preset--color--brand);
 	border-right-color: var(--wp--preset--color--line);
+}
+
+/* ---------- A blush hero, not an ink one ----------
+
+   JB, 4 November 2026: the lead story band should be a very light burgundy,
+   mostly white with a tint, rather than near-black.
+
+   #F7EFF2 is the brand at roughly six per cent on white. It has to read as its
+   own band against the linen page (#F7F4F1) without becoming pink, so the
+   margin between the two is deliberately small.
+
+   !important again, and again it is core's: the hero carries the preset
+   contrast background class, which WordPress emits with !important. Same
+   reasoning as the ticker above.
+
+   Every colour inside the band was drawn for a dark ground and had to turn
+   over with it. The kicker was the third place in this file where heather on a
+   light surface measures about 2:1 and disappears, after the masthead chip and
+   the ticker label. If a fourth turns up, the lesson is that heather is a
+   dark-ground colour on this title and nothing else.
+
+   The glow behind the band was a BLUE radial gradient inherited from the
+   parent, which nobody had re-tinted for a burgundy title. It was invisible on
+   ink and would have been obvious on blush. */
+
+.hero.has-contrast-background-color {
+	background-color: #F7EFF2 !important;
+}
+
+.hero.has-base-color {
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+.hero::before {
+	background-image: radial-gradient(closest-side, rgba(122, 31, 61, 0.1), rgba(0, 0, 0, 0) 70%) !important;
+}
+
+.hero .wp-block-post-title,
+.hero .wp-block-post-title a {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* A flat ink excerpt is heavy under a serif headline; this is the ink lifted
+   towards the band so the standfirst sits back without going grey. */
+.hero .wp-block-post-excerpt {
+	color: #4a4150;
+}
+
+.hero .hero__kicker,
+.hero .cat-pill,
+.hero .cat-pill a {
+	color: var(--wp--preset--color--brand);
 }
