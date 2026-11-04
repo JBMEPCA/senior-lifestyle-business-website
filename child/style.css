@@ -4,7 +4,7 @@ Theme URI: https://seniorlifestylebusiness.com
 Template: cogent-base
 Author: Cogent Multimedia
 Description: The business of retirement communities, for the people who develop, fund and run them. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
-Version: 1.3.1
+Version: 1.4.0
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -91,3 +91,94 @@ img.wp-smiley {
 }
 
 /* ---------- /Masthead artwork ---------- */
+
+/* ---------- One surface, not two ----------
+
+   The page is linen (#F7F4F1) and every card painted itself pure white,
+   so each one read as a box floating on a different paper. On a property
+   and investment title that looks like a mistake rather than a device.
+   Cards now take the page tone and are defined by a hairline instead.
+
+   `:not(.has-background)` matters: the LinkedIn sidebar card and anything
+   else that deliberately paints itself ink must stay dark, and a flat
+   override turns the one piece of contrast in the column into cream.
+
+   Ad slots are deliberately NOT in this list. A sold banner sitting in its
+   own white frame is a commercial signal, not a styling accident, and how
+   bought space presents itself is not a decision to make in a stylesheet.
+
+   If a second title wants this, it belongs in the parent through THE RULE. */
+
+.sidebar-card:not(.has-background),
+.author-card:not(.has-background),
+.cogent-signup,
+.interview-company,
+.interview-quote {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--line);
+}
+
+.interview-quote::after {
+	background: var(--wp--preset--color--surface);
+}
+
+/* ---------- A hairline round every picture ----------
+
+   Press photography arrives shot on white as often as not, and against a
+   linen page those pictures had no edge: the Pexels exercise frame on the
+   homepage bled straight into the background. A single line in the Line
+   tone contains them without reading as a border. */
+
+.wp-block-post-featured-image {
+	box-shadow: 0 0 0 1px var(--wp--preset--color--line);
+	border-radius: 3px;
+}
+
+/* ---------- Section headings get an anchor ----------
+
+   Eight stacked section titles in the same serif, with nothing between
+   them, is what made the homepage read flat. A short brand rule above
+   each one gives the column a rhythm and puts the burgundy on the page
+   somewhere other than the newsletter band.
+
+   Scoped to .home-cols so it never reaches an h2 inside an article. */
+
+.home-cols h2.wp-block-heading::before {
+	content: "";
+	display: block;
+	width: 46px;
+	height: 3px;
+	margin-bottom: 0.6rem;
+	background: var(--wp--preset--color--brand);
+}
+
+/* Aubergine measures 1.5:1 on the ink cards and would simply vanish: the
+   same trap as the masthead chip above. Heather on those. */
+.home-cols .has-contrast-background-color h2.wp-block-heading::before {
+	background: var(--wp--preset--color--brand-bright);
+}
+
+/* ---------- Hover, restrained ----------
+
+   The cards gave no sign they were clickable. The headline takes the
+   brand colour and the picture lifts by two pixels, which is as much
+   movement as a property and investment register will carry. */
+
+li.wp-block-post .wp-block-post-title a {
+	transition: color 0.15s ease;
+}
+
+li.wp-block-post .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--brand);
+}
+
+li.wp-block-post .wp-block-post-featured-image {
+	transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+li.wp-block-post:hover .wp-block-post-featured-image {
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--wp--preset--color--brand) 45%, transparent),
+		0 6px 18px rgba(28, 23, 32, 0.1);
+	transform: translateY(-2px);
+}
