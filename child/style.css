@@ -4,7 +4,7 @@ Theme URI: https://seniorlifestylebusiness.com
 Template: cogent-base
 Author: Cogent Multimedia
 Description: The business of retirement communities, for the people who develop, fund and run them. A child of Cogent Base: this theme carries the palette, the display face, the masthead and the section patterns, and inherits everything else.
-Version: 1.4.0
+Version: 1.5.1
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -181,4 +181,54 @@ li.wp-block-post:hover .wp-block-post-featured-image {
 		0 0 0 1px color-mix(in srgb, var(--wp--preset--color--brand) 45%, transparent),
 		0 6px 18px rgba(28, 23, 32, 0.1);
 	transform: translateY(-2px);
+}
+
+/* ---------- A light masthead ----------
+
+   JB, 4 November 2026: the top of the page should be light, not ink. This is
+   the only title in the fleet with a light masthead, so all of it lives here.
+
+   Three things have to move together or it half-works:
+
+   1. The header group itself, which is set to surface/contrast in
+      parts/header.html rather than here, because it is block attributes.
+   2. The lockup, which has to become the POSITIVE cut. The reversed wordmark
+      is white and simply disappears on linen. That swap is also made in the
+      brand kit's install.mjs, or the next reinstall puts the white one back.
+   3. The ticker, which is a parent pattern drawn for a dark bar: its label is
+      heather and its divider is a white rule at 20%. Heather measures 2.36:1
+      on linen and is unreadable; the brand colour is 9.17:1.
+
+   The footer and the hero are still ink, so the page still has its dark
+   anchors. Only the top band changed. */
+
+.site-header {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+/* The !important is core's, not a preference. WordPress emits
+   .has-contrast-background-color { background-color: ... !important } for every
+   preset colour class, and the ticker is a shared parent pattern that sets the
+   attribute, so no amount of specificity in a child stylesheet reaches it.
+   Matching the class keeps the override as narrow as it can be. */
+
+.ticker.has-contrast-background-color {
+	background-color: var(--wp--preset--color--surface) !important;
+}
+
+.ticker.has-base-color {
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+.ticker {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.ticker a {
+	color: var(--wp--preset--color--contrast);
+}
+
+.ticker__label {
+	color: var(--wp--preset--color--brand);
+	border-right-color: var(--wp--preset--color--line);
 }
