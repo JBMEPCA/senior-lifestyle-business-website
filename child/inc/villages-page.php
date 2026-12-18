@@ -39,7 +39,7 @@ function senior_villages_chart( $issue, $top = 6 ) {
 
 	return '<figure class="vt-chart"><figcaption class="vt-chart__title">Who is building most</figcaption><ol class="vt-bars">' . $bars . '</ol>'
 		. '<ul class="vt-stages" aria-label="Schemes by stage">' . $stages . '</ul>'
-		. '<p class="vt-chart__note">Schemes in the tracker. Homes count only schemes whose size is published.</p></figure>';
+		. '<p class="vt-chart__note">Schemes in the tracker. Homes count only schemes whose size is published. Some large operators are not yet included: see the notes.</p></figure>';
 }
 
 /* ---------- The parts of the page ---------- */
@@ -220,7 +220,7 @@ function senior_villages_page( $open = false ) {
 	$html .= '<section class="leads-part leads-picks"><h2>Five to start with</h2>' . implode( '', array_map( 'senior_villages_pick', senior_villages_free( $issue ) ) ) . '</section>'
 		. ( $pass ? senior_villages_full( $issue ) : senior_villages_gate( $issue ) );
 
-	return $html . '<div class="leads-notes"><p>Each scheme is taken from the operator\'s own pages, council planning records or published news, and every figure shown is on the page it links to. Where a page does not give a figure, we leave it blank rather than guess. We list only homes with their own front door, sold or let on a lease, licence or tenancy. Care homes are not included.</p>'
+	return $html . '<div class="leads-notes"><p>Each scheme is taken from the operator\'s own pages, council planning records or published news, and every figure shown is on the page it links to. Where a page does not give a figure, we leave it blank rather than guess. We list only homes with their own front door, sold or let on a lease, licence or tenancy. Care homes are not included. Some operators, among them McCarthy Stone, Inspired Villages and Birchgrove, do not publish their pipelines in a form we can check, so their new schemes are not yet in the tracker.</p>'
 		. '<p>Prices are the lowest "from" price the operator published for that scheme when we read it, and change often, so check with the operator. Service charges and any event or deferred fees are as published; many operators give them only on request.</p>'
 		. '<p>' . esc_html( sprintf( 'Pages read and checked on or before %s. We update the tracker every month. Spotted a scheme we have missed, or one that has moved on? Write to %s.', $checked, cogent_brand( 'contact_email' ) ) ) . '</p></div></div></main>';
 }
