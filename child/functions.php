@@ -188,3 +188,11 @@ add_filter(
 	},
 	20
 );
+
+/* village-tracker */
+/**
+ * Retirement Village Tracker, the title's reader magnet: a gated monthly list
+ * of retirement schemes in the pipeline. Uses the parent's email lock
+ * (inc/leads.php) and does nothing on a parent without it.
+ */
+require_once __DIR__ . '/inc/villages.php';
