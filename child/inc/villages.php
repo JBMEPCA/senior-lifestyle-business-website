@@ -34,7 +34,7 @@ const SENIOR_VILLAGES_FEWEST  = 40;
 const SENIOR_VILLAGES_STAGES = array(
 	'building' => 'Being built',
 	'approved' => 'Approved, not started',
-	'planning' => 'In planning',
+	'planning' => 'Planned',
 	'opened'   => 'Opened since January 2025',
 );
 
@@ -42,7 +42,7 @@ const SENIOR_VILLAGES_STAGES = array(
 const SENIOR_VILLAGES_STAGE_SHORT = array(
 	'building' => 'Being built',
 	'approved' => 'Approved',
-	'planning' => 'In planning',
+	'planning' => 'Planned',
 	'opened'   => 'Opened',
 );
 
@@ -63,6 +63,11 @@ function senior_villages_row( $in ) {
 	}
 	$row['free'] = ! empty( $in['free'] );
 	$row['url']  = esc_url_raw( $in['url'] ?? '', array( 'https' ) );
+	$row['more'] = array();
+	foreach ( is_array( $in['more'] ?? null ) ? $in['more'] : array() as $more ) {
+		$row['more'][] = esc_url_raw( $more, array( 'https' ) );
+	}
+	$row['more'] = array_values( array_filter( $row['more'] ) );
 
 	$fault = '';
 	if ( ! isset( SENIOR_VILLAGES_STAGES[ $row['stage'] ] ) ) {
@@ -205,7 +210,7 @@ function senior_villages_email_line( $row ) {
 /** Tables and bgcolor for desktop Outlook, as in the parent's email. */
 function senior_villages_email( $link, $issue, $html ) {
 	$name  = cogent_brand( 'name' );
-	$intro = sprintf( 'Here is your link to all %d schemes: who is building them, where, how many homes, when they open and what they cost.', count( $issue['rows'] ) );
+	$intro = sprintf( 'Here is your link to all %d schemes: who is building them, where, and how far along they are, with homes, opening dates and prices where published.', count( $issue['rows'] ) );
 	$why   = sprintf( 'You asked for this at %1$s. Opening the tracker also signs you up to the free weekly email from %2$s, which you can leave at any time. If it was not you, ignore this and you will not be signed up.', wp_parse_url( home_url(), PHP_URL_HOST ), $name );
 	$keep  = 'Open it once and that browser is remembered, so you can go back whenever you like. We update it every month.';
 

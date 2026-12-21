@@ -39,7 +39,7 @@ function senior_villages_chart( $issue, $top = 6 ) {
 
 	return '<figure class="vt-chart"><figcaption class="vt-chart__title">Who is building most</figcaption><ol class="vt-bars">' . $bars . '</ol>'
 		. '<ul class="vt-stages" aria-label="Schemes by stage">' . $stages . '</ul>'
-		. '<p class="vt-chart__note">Schemes in the tracker. Homes count only schemes whose size is published. Some large operators are not yet included: see the notes.</p></figure>';
+		. '<p class="vt-chart__note">Schemes in the tracker. Homes count only schemes whose size we could confirm. Some large operators are not yet included: see the notes.</p></figure>';
 }
 
 /* ---------- The parts of the page ---------- */
@@ -52,15 +52,25 @@ function senior_villages_pick( $row, $locked = false ) {
 	$about = $row['why'] ? $row['why'] : $row['type'];
 	$when  = $row['opening'] ? '<span>' . ( 'opened' === $row['stage'] ? 'Opened ' : 'Opening ' ) . '<b>' . $show( $row['opening'] ) . '</b></span>' : '';
 
-	return '<article class="leads-pick vt-pick"><p class="leads-pick__value">' . ( $row['homes'] ? $show( number_format( $row['homes'] ) ) . '<small>homes</small>' : '<small>Size not yet published</small>' ) . '</p><div><h3>'
+	return '<article class="leads-pick vt-pick"><p class="leads-pick__value">' . ( $row['homes'] ? $show( number_format( $row['homes'] ) ) . '<small>homes</small>' : '<small>Size not listed</small>' ) . '</p><div><h3>'
 		. ( $locked ? '<span>' . $name . '</span>' : '<a href="' . esc_url( $row['url'] ) . '" target="_blank" rel="noopener">' . $name . '</a>' )
 		. '</h3><p><b>' . $show( $row['operator'] ) . '</b>' . ( $about ? '. ' . $show( $about ) : '' ) . '</p></div>'
 		. '<p class="leads-pick__by"><span class="vt-stage is-' . esc_attr( $row['stage'] ) . '">' . esc_html( SENIOR_VILLAGES_STAGE_SHORT[ $row['stage'] ] ) . '</span>' . $when . '</p></article>';
 }
 
+/** The other pages a row's figures came from. */
+function senior_villages_more( $row ) {
+	$links = array();
+	foreach ( $row['more'] ?? array() as $i => $url ) {
+		$links[] = '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">source ' . ( $i + 2 ) . '</a>';
+	}
+
+	return $links ? '<span class="leads-none">Also ' . implode( ', ', $links ) . '</span>' : '';
+}
+
 /** Everything the gate protects. Only ever called with a valid pass. */
 function senior_villages_full( $issue ) {
-	$none = '<span class="leads-none">Not published</span>';
+	$none = '<span class="leads-none">Not listed</span>';
 
 	$html = '<section class="leads-part"><h2>Who is building most</h2><p class="leads-lead">Every operator in the tracker, by schemes and then homes.</p>'
 		. cogent_leads_table(
@@ -82,18 +92,18 @@ function senior_villages_full( $issue ) {
 				'Approved'      => function ( $one ) {
 					return $one['stages']['approved'] ? (string) $one['stages']['approved'] : '';
 				},
-				'In planning'   => function ( $one ) {
+				'Planned'   => function ( $one ) {
 					return $one['stages']['planning'] ? (string) $one['stages']['planning'] : '';
 				},
 				'Opened'        => function ( $one ) {
 					return $one['stages']['opened'] ? (string) $one['stages']['opened'] : '';
 				},
 			),
-			array( 'Schemes', 'Homes', 'Being built', 'Approved', 'In planning', 'Opened' )
+			array( 'Schemes', 'Homes', 'Being built', 'Approved', 'Planned', 'Opened' )
 		)
-		. '<p class="vt-small">Homes count only the schemes whose size is published.</p></section>';
+		. '<p class="vt-small">Homes count only the schemes whose size we could confirm.</p></section>';
 
-	$html .= '<section class="leads-part"><h2>Every scheme</h2><p class="leads-lead">By stage, largest first. Each name links to the page we read it on.</p>';
+	$html .= '<section class="leads-part"><h2>Every scheme</h2><p class="leads-lead">By stage, largest first. Each name links to the page we read it on, with any second source under it.</p>';
 
 	foreach ( SENIOR_VILLAGES_STAGES as $stage => $caption ) {
 		$rows = array_values( wp_list_filter( $issue['rows'], array( 'stage' => $stage ) ) );
@@ -113,7 +123,8 @@ function senior_villages_full( $issue ) {
 			array(
 				'Scheme'         => function ( $row ) {
 					return '<a href="' . esc_url( $row['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $row['name'] ) . '</a>'
-						. ( $row['type'] ? '<span class="leads-none">' . esc_html( ucfirst( $row['type'] ) ) . '</span>' : '' );
+						. ( $row['type'] ? '<span class="leads-none">' . esc_html( ucfirst( $row['type'] ) ) . '</span>' : '' )
+						. senior_villages_more( $row );
 				},
 				'Operator'       => function ( $row ) {
 					return esc_html( $row['operator'] );
@@ -169,7 +180,7 @@ function senior_villages_gate( $issue ) {
 				<path class="leads-lock__hole" d="M24 29v5" stroke-width="4" stroke-linecap="round"/>
 			</svg>
 			<h2 id="leads-lock-title">See all <?php echo count( $issue['rows'] ); ?> schemes</h2>
-			<p class="leads-lock__lead">Operator, place, homes, stage and opening date for each, with starting prices, service charges and tenure where published. It is free.</p>
+			<p class="leads-lock__lead">Operator, place and stage for each, with homes, opening date, tenure and price where published. It is free.</p>
 			<form class="leads-form" novalidate>
 				<label class="screen-reader-text" for="leads-email">Your work email</label>
 				<div class="leads-form__row">
@@ -189,7 +200,7 @@ function senior_villages_gate( $issue ) {
 
 function senior_villages_lead( $issue ) {
 	return sprintf(
-		'%d retirement villages, retirement communities and later-living schemes being planned, approved, built or just opened across the UK. Who is building them, where, how many homes and what they cost.',
+		'%d retirement villages, retirement communities and later-living schemes being planned, approved, built or just opened across the UK. Who is building them, where, and how far along they are, with homes, opening dates and prices where published.',
 		count( $issue['rows'] )
 	);
 }
@@ -220,8 +231,8 @@ function senior_villages_page( $open = false ) {
 	$html .= '<section class="leads-part leads-picks"><h2>Five to start with</h2>' . implode( '', array_map( 'senior_villages_pick', senior_villages_free( $issue ) ) ) . '</section>'
 		. ( $pass ? senior_villages_full( $issue ) : senior_villages_gate( $issue ) );
 
-	return $html . '<div class="leads-notes"><p>Each scheme is taken from the operator\'s own pages, council planning records or published news, and every figure shown is on the page it links to. Where a page does not give a figure, we leave it blank rather than guess. We list only homes with their own front door, sold or let on a lease, licence or tenancy. Care homes are not included. Some operators, among them McCarthy Stone, Inspired Villages and Birchgrove, do not publish their pipelines in a form we can check, so their new schemes are not yet in the tracker.</p>'
-		. '<p>Prices are the lowest "from" price the operator published for that scheme when we read it, and change often, so check with the operator. Service charges and any event or deferred fees are as published; many operators give them only on request.</p>'
+	return $html . '<div class="leads-notes"><p>Each scheme is taken from the operator\'s own pages, council pages or published news, and every figure shown is on a page we link to in the full list. Where a page gives no clear figure, or two pages disagree, we say "Not listed" rather than guess. We list only homes with their own front door, sold or let on a lease, licence or tenancy. Care homes are not included. Planned means a site the developer has announced, whether or not planning permission has been applied for. Opened means the operator says it is open or residents have moved in. Some operators, among them McCarthy Stone, Inspired Villages and Birchgrove, do not publish their pipelines in a form we can check, so their new schemes are not yet in the tracker.</p>'
+		. '<p>Prices are the lowest "from" price the operator published for that scheme when we read it, and change often, so check with the operator. Service charges are as published; event and deferred fees are not covered, so ask the operator.</p>'
 		. '<p>' . esc_html( sprintf( 'Pages read and checked on or before %s. We update the tracker every month. Spotted a scheme we have missed, or one that has moved on? Write to %s.', $checked, cogent_brand( 'contact_email' ) ) ) . '</p></div></div></main>';
 }
 
